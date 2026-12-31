@@ -1,0 +1,9 @@
+# Provenance and distribution hold
+
+Independent HHF Technology source-only packaging; no official rsyslog or Adiscon endorsement. Recipe licensing selection remains with the maintainer. Runtime uses signed Alpine packages, not a source-rebuilt rsyslog binary.
+
+- Official release v8.2610.0, signed tag c8bdc3e515adedfcb1aba0e0157e4ade06617044 verified by GitHub API, commit 4734a93f4a34c4321d55b58f46ca401abe791330.
+- Alpine rsyslog 8.2610.0-r1 (Apache-2.0 AND GPL-3.0-or-later AND LGPL-3.0-or-later), exact aports commit ef8ecef70ea1956c4e3b2c7e4418ca670ecd1ab9. Alpine package includes three listed CVE patches CVE-2026-129833/129836/129837 (not blanket clearance).
+- Official release tar https://github.com/rsyslog/rsyslog/releases/download/v8.2610.0/rsyslog-8.2610.0.tar.gz SHA256 7bdf95e81ea6c0ee5d586342d57d2a6e395b089fb3c67318a0dc555816de404b verified against official release asset; SHA512 3f541fc6f3bde87c1e72fca38e584694c5c463a839c1a101f5eecd5db4ed64d557e72c6f15d2194fa2dccab77f8c10dfa52cb424983d7c2fed2b51de3f483f4c matches exact Alpine APKBUILD.
+- Exact upstream GPL/LGPL/Apache and selected doc/contrib license bytes retained. No binary, APK, source tar archive, proprietary or unreviewed baseline code in public source-only packaging. Complete corresponding source including Alpine patches/dependency notices, exact per-architecture APK bytes, production TLS/access controls, signing and all security/release gates remain held.
+- Fixed default listens on container loopback port 1514 (UDP/TCP), not a public listener; no host logs, host paths, IPC socket, or real user data. Output is one bounded JSON log path on owner-provided writable volume, no dynamic filenames. Operator must design retention/rotation and TLS on private network before production use. The test demonstrates disposable manual rename + HUP reopen, not an automated retention policy.
