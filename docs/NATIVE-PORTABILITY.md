@@ -1,0 +1,7 @@
+# Native portability regression
+
+Initial source-only main 5e49ec51284cbfa67adf7366029a261f121532af, [native run 52963306220](https://github.com/hhftechnology/hhf-image-rsyslog/actions/runs/52963306220), failed both AMD64 and ARM64 builds before smoke or security scan: rsyslog config validation EACCES and capng_apply=-4 on hosted builders. The earlier Kiri-only runtime pass does not establish hosted portability.
+
+This candidate makes the config directory and config mode explicit (0755, 0644), preserves exact license contents and file accessibility, and executes the actual build-time validator as final UID:GID 1000:1000. No capability or security gate relaxed. The revised native workflow accepts only manual dispatch on the exact owner repository main or fix/native-portability ref, binds exact checkout SHA, denies forks and arbitrary refs, uses read-only permissions and pinned actions/scanners. The native receipt always remains nonpublishable.
+
+Local real AMD64 test on revised config sha256:818a8fb927aa7daa2a293ae9e4110a1223c1d97466afebc35be5ae2bb40c14cf passed build-time config validation without warnings, actual private rootless UDP/TCP, JSONL-safe malformed/oversize, fixed path, HUP reopen and restart. Seven native guard tests pass. Revised hosted dual-native smoke/strict scanner result remains pending. No TLS/auth/public listener, redistribution, image release or publication clearance.
