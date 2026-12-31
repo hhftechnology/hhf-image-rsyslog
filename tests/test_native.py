@@ -39,5 +39,18 @@ class NativeGuardTest(unittest.TestCase):
     def test_wrong_host_arch(self):
         self.check([native.SOCKET], False, machine="aarch64")
 
+    def test_owner_manual_exact_ref_only(self):
+        repo = "hhftechnology/hhf-image-example"
+        env = {"GITHUB_REPOSITORY": repo, "GITHUB_EVENT_NAME": "workflow_dispatch"}
+        for ref in ("refs/heads/main", "refs/heads/fix/native-portability"):
+            native.check_owner_dispatch(repo, dict(env, GITHUB_REF=ref))
+        for ref in ("refs/pull/1/merge", "refs/heads/dev", "refs/tags/v1"):
+            with self.assertRaises(ValueError):
+                native.check_owner_dispatch(repo, dict(env, GITHUB_REF=ref))
+        for bad in (dict(env, GITHUB_REF="refs/heads/main", GITHUB_EVENT_NAME="pull_request"),
+                    dict(env, GITHUB_REF="refs/heads/main", GITHUB_REPOSITORY="other/fork")):
+            with self.assertRaises(ValueError):
+                native.check_owner_dispatch(repo, bad)
+
 if __name__ == "__main__":
     unittest.main()
